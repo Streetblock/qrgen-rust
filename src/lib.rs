@@ -102,8 +102,11 @@ pub struct QrCode {
 }
 
 impl QrCode {
-    pub fn module(&self, x: usize, y: usize) -> bool {
-        self.modules[y * self.size + x]
+    pub fn module(&self, x: usize, y: usize) -> Option<bool> {
+        if x >= self.size || y >= self.size {
+            return None;
+        }
+        Some(self.modules[y * self.size + x])
     }
 
     pub fn modules(&self) -> &[bool] {
@@ -219,10 +222,10 @@ fn validate_options(options: QrOptions) -> Result<(), QrError> {
     {
         return Err(QrError::InvalidVersionRange);
     }
-    if let Some(mask) = options.mask {
-        if mask > 7 {
-            return Err(QrError::InvalidMask);
-        }
+    if let Some(mask) = options.mask
+        && mask > 7
+    {
+        return Err(QrError::InvalidMask);
     }
     Ok(())
 }
@@ -240,17 +243,17 @@ fn encode_candidates(
 
         for candidate in candidates {
             let needed = segments_bit_length(candidate, version);
-            if best.map_or(true, |(_, best_bits)| needed < best_bits) {
+            if best.is_none_or(|(_, best_bits)| needed < best_bits) {
                 best = Some((candidate.as_slice(), needed));
             }
         }
 
-        if let Some((segments, needed)) = best {
-            if needed <= capacity {
-                selected_version = version;
-                selected_segments = Some(segments.to_vec());
-                break;
-            }
+        if let Some((segments, needed)) = best
+            && needed <= capacity
+        {
+            selected_version = version;
+            selected_segments = Some(segments.to_vec());
+            break;
         }
     }
 
@@ -332,13 +335,11 @@ fn create_auto_segments(
         } else {
             QrMode::Byte
         };
-        if current_mode.is_some() && current_mode != Some(next_mode) && !current_text.is_empty() {
-            push_auto_segment(
-                &mut segments,
-                current_mode.unwrap(),
-                &current_text,
-                encoding,
-            )?;
+        if let Some(mode) = current_mode
+            && mode != next_mode
+            && !current_text.is_empty()
+        {
+            push_auto_segment(&mut segments, mode, &current_text, encoding)?;
             current_text.clear();
         }
         current_mode = Some(next_mode);
@@ -401,11 +402,10 @@ fn with_eci_segments(segments: Vec<InternalSegment>, options: QrOptions) -> Vec<
             encoding: Some(encoding),
             ..
         } = segment
+            && current_encoding != Some(encoding)
         {
-            if current_encoding != Some(encoding) {
-                result.push(InternalSegment::Eci(encoding.eci_assignment_number()));
-                current_encoding = Some(encoding);
-            }
+            result.push(InternalSegment::Eci(encoding.eci_assignment_number()));
+            current_encoding = Some(encoding);
         }
         result.push(segment);
     }
@@ -771,8 +771,7 @@ fn draw_function_patterns(modules: &mut [Option<bool>], is_function: &mut [bool]
         for &column in ALIGNMENT_PATTERN_POSITIONS[(version - 1) as usize] {
             let row = row as usize;
             let column = column as usize;
-            let overlaps_finder = (row == 6 && column == 6)
-                || (row == 6 && column == size - 7)
+            let overlaps_finder = (row == 6 && (column == 6 || column == size - 7))
                 || (row == size - 7 && column == 6);
             if !overlaps_finder {
                 draw_alignment_pattern(modules, is_function, size, column, row);
@@ -1183,6 +1182,9 @@ mod tests {
         assert_eq!(qr.version, 1);
         assert_eq!(qr.size, 21);
         assert_eq!(qr.modules().len(), 21 * 21);
+        assert!(qr.module(0, 0).is_some());
+        assert_eq!(qr.module(qr.size, 0), None);
+        assert_eq!(qr.module(0, qr.size), None);
     }
 
     #[test]

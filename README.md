@@ -32,7 +32,7 @@ use qrgen_core::{encode_text_qr, QrOptions};
 let qr = encode_text_qr("HELLO 123", QrOptions::default())?;
 for y in 0..qr.size {
     for x in 0..qr.size {
-        let dark = qr.module(x, y);
+        let dark = qr.module(x, y).unwrap_or(false);
         // Render `dark` to a terminal, SVG, PNG, display framebuffer, etc.
     }
 }

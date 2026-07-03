@@ -84,7 +84,7 @@ fn print_terminal_qr(qr: &qrgen_core::QrCode, quiet_zone: usize, invert: bool) {
                 && y >= quiet_zone
                 && x < quiet_zone + qr.size
                 && y < quiet_zone + qr.size;
-            let module = in_qr && qr.module(x - quiet_zone, y - quiet_zone);
+            let module = in_qr && qr.module(x - quiet_zone, y - quiet_zone).unwrap_or(false);
             print!("{}", if module { dark } else { light });
         }
         println!();
