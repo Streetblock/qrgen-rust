@@ -1,12 +1,17 @@
 [package]
-name = "qr-core"
+name = "qrgen-core"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Dependency-free QR Code matrix core, renderer agnostic and no_std + alloc friendly."
+description = "Renderer-agnostic, dependency-free QR Code core with no_std-friendly matrix output."
+repository = "https://github.com/Streetblock/qrgen-rust"
+homepage = "https://github.com/Streetblock/qrgen-rust"
+readme = "README.md"
+keywords = ["qr-code", "barcode", "no-std", "embedded", "cli"]
+categories = ["encoding", "embedded", "command-line-utilities"]
 
 [lib]
-name = "qr_core"
+name = "qrgen_core"
 path = "src/lib.rs"
 
 [[bin]]

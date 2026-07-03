@@ -2,6 +2,8 @@
 
 Renderer-agnostic, dependency-free QR Code core in Rust with a small terminal CLI and `no_std` + `alloc` friendly matrix output.
 
+The library crate is prepared for crates.io as `qrgen-core`; Rust code imports it as `qrgen_core`.
+
 ## Goals
 
 - Dependency-free QR matrix generation.
@@ -19,8 +21,13 @@ Renderer-agnostic, dependency-free QR Code core in Rust with a small terminal CL
 
 ## Library Usage
 
+```toml
+[dependencies]
+qrgen-core = "0.1"
+```
+
 ```rust
-use qr_core::{encode_text_qr, QrOptions};
+use qrgen_core::{encode_text_qr, QrOptions};
 
 let qr = encode_text_qr("HELLO 123", QrOptions::default())?;
 for y in 0..qr.size {
@@ -29,7 +36,7 @@ for y in 0..qr.size {
         // Render `dark` to a terminal, SVG, PNG, display framebuffer, etc.
     }
 }
-# Ok::<(), qr_core::QrError>(())
+# Ok::<(), qrgen_core::QrError>(())
 ```
 
 ## CLI Usage

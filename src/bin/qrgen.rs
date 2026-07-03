@@ -1,7 +1,7 @@
 use std::env;
 use std::process;
 
-use qr_core::{ByteEncoding, ErrorCorrectionLevel, QrMode, QrOptions, encode_text_qr};
+use qrgen_core::{ByteEncoding, ErrorCorrectionLevel, QrMode, QrOptions, encode_text_qr};
 
 fn main() {
     if let Err(error) = run() {
@@ -73,7 +73,7 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
-fn print_terminal_qr(qr: &qr_core::QrCode, quiet_zone: usize, invert: bool) {
+fn print_terminal_qr(qr: &qrgen_core::QrCode, quiet_zone: usize, invert: bool) {
     let total = qr.size + quiet_zone * 2;
     let dark = if invert { "  " } else { "\u{2588}\u{2588}" };
     let light = if invert { "\u{2588}\u{2588}" } else { "  " };
