@@ -1,0 +1,13 @@
+[package]
+name = "qr-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Dependency-free QR Code matrix core, renderer agnostic and no_std + alloc friendly."
+
+[lib]
+name = "qr_core"
+path = "src/lib.rs"
+
+[features]
+default = []
