@@ -9,5 +9,9 @@ description = "Dependency-free QR Code matrix core, renderer agnostic and no_std
 name = "qr_core"
 path = "src/lib.rs"
 
+[[bin]]
+name = "qrgen"
+path = "src/bin/qrgen.rs"
+
 [features]
 default = []

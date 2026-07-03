@@ -22,3 +22,13 @@ Run tests:
 ```bash
 cargo test
 ```
+
+Run the small terminal CLI:
+
+```bash
+cargo run --bin qrgen -- "HELLO 123"
+cargo run --bin qrgen -- --ecl H --mode alphanumeric "HELLO WORLD 123"
+cargo run --bin qrgen -- --mode byte --encoding iso-8859-1 "ÄÄÄ"
+```
+
+The CLI is intentionally only a consumer of the core. It prints the QR matrix to the terminal using block characters. Other renderers such as SVG, PNG, ANSI-half-blocks, embedded display framebuffers, or a production CLI can build on the same `QrCode::module(x, y)` matrix API.
